@@ -95,303 +95,363 @@ const REAL_ANATOMY_PLATES: Record<AcupointVisual['region'], string[]> = {
   ],
 };
 
+// ĐƯỜNG DẪN TẤM BẢN ĐỒ TỔNG HỢP DUY NHẤT
+const MASTER_POSTER_SRC = '/anatomy/acupressure-master.jpg';
+
+// CẤU HÌNH KHUNG CẮT RIÊNG BIỆT CHO TỪNG BỘ PHẬN TRÊN TẤM POSTER (LOẠI BỎ CÁC VÙNG KHÔNG LIÊN QUAN)
+// cx, cy: Tâm vùng bộ phận trên ảnh gốc (%) | zoom: Độ phóng đại để cô lập riêng bộ phận đó
+const REGION_VIEWPORT_CROPS: Record<
+  AcupointVisual['region'],
+  { cx: number; cy: number; zoom: number; title: string }
+> = {
+  head_face: {
+    cx: 48.2,
+    cy: 16.5,
+    zoom: 3.8,
+    title: 'Cận cảnh Vùng Đầu – Mặt (Đã ẩn thân dưới)',
+  },
+  neck_shoulder: {
+    cx: 18.0,
+    cy: 49.5,
+    zoom: 3.6,
+    title: 'Cận cảnh Vùng Cổ – Gáy – Vai Sau',
+  },
+  chest_abdomen: {
+    cx: 48.2,
+    cy: 34.0,
+    zoom: 2.8,
+    title: 'Cận cảnh Vùng Ngực – Bụng Trước',
+  },
+  back_lumbar: {
+    cx: 18.0,
+    cy: 61.5,
+    zoom: 3.2,
+    title: 'Cận cảnh Cột Sống Lưng – Thắt Lưng',
+  },
+  upper_limb: {
+    cx: 71.0,
+    cy: 21.5,
+    zoom: 3.1,
+    title: 'Cận cảnh Chi Trên – Cổ Tay & Bàn Tay',
+  },
+  lower_limb: {
+    cx: 48.2,
+    cy: 71.0,
+    zoom: 2.6,
+    title: 'Cận cảnh Chi Dưới – Cẳng Chân & Bàn Chân',
+  },
+};
+
+// TỌA ĐỘ (x%, y%) CỦA TỪNG HUYỆT TRÊN TẤM POSTER ACUPRESSURE MASTER[cite: 18]
+// (Bạn có thể bật nút "Căn khớp huyệt" trên web và chạm chuột để tinh chỉnh 1 giây nếu cần)
 const WHO_ACUPOINT_VISUAL_DB: Record<string, Omit<AcupointVisual, 'code'>> = {
+  // 1. VÙNG ĐẦU - MẶT (Hình người chính diện ở giữa trên)
+  GV20: {
+    viName: 'Bách Hội',
+    region: 'head_face',
+    regionLabel: 'Đầu – Mặt Chính Diện',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 48.2,
+    y: 9.2,
+    anatomicalNote: 'Chính giữa đỉnh đầu, giao điểm đường dọc giữa và 2 đỉnh vành tai',
+  },
   GB14: {
     viName: 'Dương Bạch',
     region: 'head_face',
-    regionLabel: 'Giải phẫu Cơ Đầu – Mặt (Chính diện)',
-    imageCandidates: REAL_ANATOMY_PLATES.head_face,
-    x: 36,
-    y: 30,
-    anatomicalNote: 'Cơ trán: Thẳng trên đồng tử mắt, cách lông mày 1 thốn',
-  },
-  BL1: {
-    viName: 'Tình Minh',
-    region: 'head_face',
-    regionLabel: 'Giải phẫu Cơ Đầu – Mặt (Chính diện)',
-    imageCandidates: REAL_ANATOMY_PLATES.head_face,
-    x: 44,
-    y: 41,
-    anatomicalNote: 'Chỗ lõm sát phía trên khóe mắt trong 0.1 thốn (cơ vòng mi)',
+    regionLabel: 'Đầu – Mặt Chính Diện',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 46.2,
+    y: 13.0,
+    anatomicalNote: 'Vùng trán: Thẳng trên đồng tử mắt, cách lông mày 1 thốn',
   },
   BL2: {
     viName: 'Toản Trúc',
     region: 'head_face',
-    regionLabel: 'Giải phẫu Cơ Đầu – Mặt (Chính diện)',
-    imageCandidates: REAL_ANATOMY_PLATES.head_face,
-    x: 43,
-    y: 35,
-    anatomicalNote: 'Chỗ lõm đầu trong cung lông mày (khuyết trên ổ mắt)',
+    regionLabel: 'Đầu – Mặt Chính Diện',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 47.1,
+    y: 13.8,
+    anatomicalNote: 'Chỗ lõm ngay đầu trong cung lông mày',
+  },
+  BL1: {
+    viName: 'Tình Minh',
+    region: 'head_face',
+    regionLabel: 'Đầu – Mặt Chính Diện',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 47.3,
+    y: 14.6,
+    anatomicalNote: 'Chỗ lõm sát phía trên khóe mắt trong 0.1 thốn',
   },
   LI20: {
     viName: 'Nghinh Hương',
     region: 'head_face',
-    regionLabel: 'Giải phẫu Cơ Đầu – Mặt (Chính diện)',
-    imageCandidates: REAL_ANATOMY_PLATES.head_face,
-    x: 44,
-    y: 55,
-    anatomicalNote: 'Rãnh mũi - má, ngang điểm giữa bờ ngoài cánh mũi',
-  },
-  ST4: {
-    viName: 'Địa Thương',
-    region: 'head_face',
-    regionLabel: 'Giải phẫu Cơ Đầu – Mặt (Chính diện)',
-    imageCandidates: REAL_ANATOMY_PLATES.head_face,
-    x: 40,
-    y: 67,
-    anatomicalNote: 'Cơ vòng miệng: Cách khóe miệng 0.4 thốn về phía ngoài',
-  },
-  ST6: {
-    viName: 'Giáp Xa',
-    region: 'head_face',
-    regionLabel: 'Giải phẫu Cơ Đầu – Mặt (Chính diện)',
-    imageCandidates: REAL_ANATOMY_PLATES.head_face,
-    x: 29,
-    y: 64,
-    anatomicalNote: 'Bụng cơ cắn: Trước - trên góc hàm dưới 1 khoát ngón tay',
-  },
-  GV20: {
-    viName: 'Bách Hội',
-    region: 'head_face',
-    regionLabel: 'Giải phẫu Cơ Đầu – Mặt (Chính diện)',
-    imageCandidates: REAL_ANATOMY_PLATES.head_face,
-    x: 50,
-    y: 9,
-    anatomicalNote: 'Cân trên sọ đỉnh đầu, giao đường dọc giữa và 2 đỉnh tai',
+    regionLabel: 'Đầu – Mặt Chính Diện',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 47.0,
+    y: 16.2,
+    anatomicalNote: 'Trong rãnh mũi - má, ngang điểm giữa bờ ngoài cánh mũi',
   },
   GV26: {
     viName: 'Nhân Trung',
     region: 'head_face',
-    regionLabel: 'Giải phẫu Cơ Đầu – Mặt (Chính diện)',
-    imageCandidates: REAL_ANATOMY_PLATES.head_face,
-    x: 50,
-    y: 61,
+    regionLabel: 'Đầu – Mặt Chính Diện',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 48.2,
+    y: 17.0,
     anatomicalNote: 'Rãnh nhân trung, điểm nối 1/3 trên và 2/3 dưới',
   },
+  ST4: {
+    viName: 'Địa Thương',
+    region: 'head_face',
+    regionLabel: 'Đầu – Mặt Chính Diện',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 46.6,
+    y: 17.8,
+    anatomicalNote: 'Cách khóe miệng 0.4 thốn về phía ngoài',
+  },
+  ST6: {
+    viName: 'Giáp Xa',
+    region: 'head_face',
+    regionLabel: 'Đầu – Mặt Chính Diện',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 45.1,
+    y: 17.5,
+    anatomicalNote: 'Góc hàm dưới đo lên trước 1 khoát ngón tay (bụng cơ cắn)',
+  },
+
+  // 2. VÙNG CỔ - GÁY - VAI (Hình người quay lưng ở góc dưới bên trái)
   TE17: {
     viName: 'Ế Phong',
     region: 'neck_shoulder',
-    regionLabel: 'Giải phẫu Cơ Cổ – Gáy – Vai Sau',
-    imageCandidates: REAL_ANATOMY_PLATES.neck_shoulder,
-    x: 35,
-    y: 19,
-    anatomicalNote: 'Sau dái tai, hõm giữa góc xương hàm dưới và mỏm chũm',
+    regionLabel: 'Cổ – Gáy – Vai Sau',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 15.6,
+    y: 47.2,
+    anatomicalNote: 'Sau dái tai, chỗ lõm giữa góc xương hàm dưới và mỏm chũm',
   },
   GB20: {
     viName: 'Phong Trì',
     region: 'neck_shoulder',
-    regionLabel: 'Giải phẫu Cơ Cổ – Gáy – Vai Sau',
-    imageCandidates: REAL_ANATOMY_PLATES.neck_shoulder,
-    x: 42,
-    y: 21,
+    regionLabel: 'Cổ – Gáy – Vai Sau',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 16.8,
+    y: 47.6,
     anatomicalNote: 'Hõm dưới xương chẩm, giữa cơ ức đòn chũm và cơ thang',
-  },
-  GB21: {
-    viName: 'Kiên Tỉnh',
-    region: 'neck_shoulder',
-    regionLabel: 'Giải phẫu Cơ Cổ – Gáy – Vai Sau',
-    imageCandidates: REAL_ANATOMY_PLATES.neck_shoulder,
-    x: 31,
-    y: 36,
-    anatomicalNote: 'Bó trên cơ thang: Trung điểm Đại Chùy (C7) và mỏm cùng vai',
   },
   GV14: {
     viName: 'Đại Chùy',
     region: 'neck_shoulder',
-    regionLabel: 'Giải phẫu Cơ Cổ – Gáy – Vai Sau',
-    imageCandidates: REAL_ANATOMY_PLATES.neck_shoulder,
-    x: 50,
-    y: 33,
+    regionLabel: 'Cổ – Gáy – Vai Sau',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 18.0,
+    y: 50.4,
     anatomicalNote: 'Chỗ lõm ngay dưới mỏm gai đốt sống cổ C7',
+  },
+  GB21: {
+    viName: 'Kiên Tỉnh',
+    region: 'neck_shoulder',
+    regionLabel: 'Cổ – Gáy – Vai Sau',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 14.5,
+    y: 50.8,
+    anatomicalNote: 'Trung điểm đường nối Đại Chùy (GV14) và mỏm cùng vai',
   },
   SI11: {
     viName: 'Thiên Tông',
     region: 'neck_shoulder',
-    regionLabel: 'Giải phẫu Cơ Cổ – Gáy – Vai Sau',
-    imageCandidates: REAL_ANATOMY_PLATES.neck_shoulder,
-    x: 33,
-    y: 52,
-    anatomicalNote: 'Giữa hố dưới gai xương bả vai (cơ dưới gai)',
+    regionLabel: 'Cổ – Gáy – Vai Sau',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 14.8,
+    y: 54.5,
+    anatomicalNote: 'Chính giữa hố dưới gai xương bả vai',
   },
+
+  // 3. VÙNG NGỰC - BỤNG TRƯỚC (Thân người chính diện ở giữa)
   CV17: {
     viName: 'Đản Trung',
     region: 'chest_abdomen',
-    regionLabel: 'Giải phẫu Lồng Ngực – Bụng Trước',
-    imageCandidates: REAL_ANATOMY_PLATES.chest_abdomen,
-    x: 50,
-    y: 33,
-    anatomicalNote: 'Đường giữa thân xương ức, ngang khoang liên sườn IV',
+    regionLabel: 'Ngực – Bụng Chính Diện',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 48.2,
+    y: 28.5,
+    anatomicalNote: 'Đường chính giữa xương ức, ngang khoang liên sườn IV',
   },
   CV12: {
     viName: 'Trung Quản',
     region: 'chest_abdomen',
-    regionLabel: 'Giải phẫu Lồng Ngực – Bụng Trước',
-    imageCandidates: REAL_ANATOMY_PLATES.chest_abdomen,
-    x: 50,
-    y: 52,
-    anatomicalNote: 'Đường trắng giữa bụng, trên rốn 4 thốn',
+    regionLabel: 'Ngực – Bụng Chính Diện',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 48.2,
+    y: 34.8,
+    anatomicalNote: 'Đường giữa bụng, trên rốn 4 thốn',
   },
   ST25: {
     viName: 'Thiên Khu',
     region: 'chest_abdomen',
-    regionLabel: 'Giải phẫu Lồng Ngực – Bụng Trước',
-    imageCandidates: REAL_ANATOMY_PLATES.chest_abdomen,
-    x: 40,
-    y: 64,
-    anatomicalNote: 'Cơ thẳng bụng: Ngang rốn đo ra ngoài 2 thốn',
+    regionLabel: 'Ngực – Bụng Chính Diện',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 45.8,
+    y: 39.2,
+    anatomicalNote: 'Ngang rốn đo ra ngoài 2 thốn',
   },
   CV6: {
     viName: 'Khí Hải',
     region: 'chest_abdomen',
-    regionLabel: 'Giải phẫu Lồng Ngực – Bụng Trước',
-    imageCandidates: REAL_ANATOMY_PLATES.chest_abdomen,
-    x: 50,
-    y: 70,
-    anatomicalNote: 'Đường trắng giữa bụng, dưới rốn 1.5 thốn',
+    regionLabel: 'Ngực – Bụng Chính Diện',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 48.2,
+    y: 41.2,
+    anatomicalNote: 'Đường giữa bụng, dưới rốn 1.5 thốn',
   },
   CV4: {
     viName: 'Quan Nguyên',
     region: 'chest_abdomen',
-    regionLabel: 'Giải phẫu Lồng Ngực – Bụng Trước',
-    imageCandidates: REAL_ANATOMY_PLATES.chest_abdomen,
-    x: 50,
-    y: 77,
-    anatomicalNote: 'Đường trắng giữa bụng, dưới rốn 3 thốn',
+    regionLabel: 'Ngực – Bụng Chính Diện',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 48.2,
+    y: 43.0,
+    anatomicalNote: 'Đường giữa bụng, dưới rốn 3 thốn',
   },
+
+  // 4. VÙNG LƯNG - THẮT LƯNG (Hình người quay lưng bên trái)
   BL23: {
     viName: 'Thận Du',
     region: 'back_lumbar',
-    regionLabel: 'Giải phẫu Cột Sống – Cơ Dựng Sống Lưng',
-    imageCandidates: REAL_ANATOMY_PLATES.back_lumbar,
-    x: 42,
-    y: 56,
-    anatomicalNote: 'Khối cơ dựng sống: Dưới mỏm gai L2 đo ngang ra 1.5 thốn',
+    regionLabel: 'Cột Sống – Thắt Lưng Sau',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 16.6,
+    y: 61.2,
+    anatomicalNote: 'Dưới mỏm gai đốt sống thắt lưng L2 đo ngang ra 1.5 thốn',
   },
   BL25: {
     viName: 'Đại Trường Du',
     region: 'back_lumbar',
-    regionLabel: 'Giải phẫu Cột Sống – Cơ Dựng Sống Lưng',
-    imageCandidates: REAL_ANATOMY_PLATES.back_lumbar,
-    x: 42,
-    y: 67,
-    anatomicalNote: 'Dưới mỏm gai đốt sống L4 (ngang mào chậu) ra 1.5 thốn',
+    regionLabel: 'Cột Sống – Thắt Lưng Sau',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 16.6,
+    y: 63.8,
+    anatomicalNote: 'Dưới mỏm gai đốt sống L4 (ngang mào chậu) đo ra 1.5 thốn',
   },
-  LI11: {
-    viName: 'Khúc Trì',
+
+  // 5. VÙNG CHI TRÊN (Cánh tay người chính diện & Hình bàn tay phóng to bên phải trên)
+  LI4: {
+    viName: 'Hợp Cốc',
     region: 'upper_limb',
-    regionLabel: 'Giải phẫu Cơ – Gân Cẳng Tay & Bàn Tay',
-    imageCandidates: REAL_ANATOMY_PLATES.upper_limb,
-    x: 43,
-    y: 22,
-    anatomicalNote: 'Đầu ngoài nếp gấp khuỷu tay, bờ trước mỏm trên lồi cầu ngoài',
-  },
-  PC6: {
-    viName: 'Nội Quan',
-    region: 'upper_limb',
-    regionLabel: 'Giải phẫu Cơ – Gân Cẳng Tay & Bàn Tay',
-    imageCandidates: REAL_ANATOMY_PLATES.upper_limb,
-    x: 50,
-    y: 63,
-    anatomicalNote: 'Mặt trước cẳng tay, trên nếp cổ tay 2 thốn giữa gân gan tay lớn & bé',
+    regionLabel: 'Cận Cảnh Bàn Tay & Cẳng Tay',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 72.5,
+    y: 25.0,
+    anatomicalNote: 'Mu bàn tay (hình bàn tay phóng to): Giữa xương bàn ngón I và II',
   },
   TE5: {
     viName: 'Ngoại Quan',
     region: 'upper_limb',
-    regionLabel: 'Giải phẫu Cơ – Gân Cẳng Tay & Bàn Tay',
-    imageCandidates: REAL_ANATOMY_PLATES.upper_limb,
-    x: 56,
-    y: 62,
-    anatomicalNote: 'Mặt sau cẳng tay, trên nếp cổ tay 2 thốn giữa xương quay & trụ',
+    regionLabel: 'Cận Cảnh Bàn Tay & Cẳng Tay',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 68.5,
+    y: 16.8,
+    anatomicalNote: 'Mặt sau cổ tay đo lên 2 thốn, giữa xương quay và xương trụ',
+  },
+  PC6: {
+    viName: 'Nội Quan',
+    region: 'upper_limb',
+    regionLabel: 'Cận Cảnh Bàn Tay & Cẳng Tay',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 84.0,
+    y: 19.2,
+    anatomicalNote: 'Mặt trước cổ tay (hình lòng bàn tay góc phải trên) đo lên 2 thốn',
   },
   HT7: {
     viName: 'Thần Môn',
     region: 'upper_limb',
-    regionLabel: 'Giải phẫu Cơ – Gân Cẳng Tay & Bàn Tay',
-    imageCandidates: REAL_ANATOMY_PLATES.upper_limb,
-    x: 42,
-    y: 74,
-    anatomicalNote: 'Nếp gấp cổ tay phía trụ, chỗ lõm bờ quay gân cơ gấp cổ tay trụ',
+    regionLabel: 'Cận Cảnh Bàn Tay & Cẳng Tay',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 82.0,
+    y: 17.5,
+    anatomicalNote: 'Nếp gấp cổ tay phía ngón út, chỗ lõm bờ quay gân gấp cổ tay trụ',
   },
-  LI4: {
-    viName: 'Hợp Cốc',
+  LI11: {
+    viName: 'Khúc Trì',
     region: 'upper_limb',
-    regionLabel: 'Giải phẫu Cơ – Gân Cẳng Tay & Bàn Tay',
-    imageCandidates: REAL_ANATOMY_PLATES.upper_limb,
-    x: 62,
-    y: 83,
-    anatomicalNote: 'Cơ gian cốt mu tay I: Giữa xương bàn ngón I và II',
+    regionLabel: 'Cận Cảnh Bàn Tay & Cẳng Tay',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 37.8,
+    y: 35.8,
+    anatomicalNote: 'Đầu ngoài nếp gấp khuỷu tay khi gấp khuỷu',
   },
+
+  // 6. VÙNG CHI DƯỚI (Chân chính diện & Hình chân phóng to)
   GB34: {
     viName: 'Dương Lăng Tuyền',
     region: 'lower_limb',
-    regionLabel: 'Giải phẫu Cơ – Xương Cẳng Chân & Bàn Chân',
-    imageCandidates: REAL_ANATOMY_PLATES.lower_limb,
-    x: 38,
-    y: 26,
-    anatomicalNote: 'Chỗ lõm ngay phía trước - dưới chỏm xương mác',
+    regionLabel: 'Cẳng Chân & Bàn Chân',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 42.8,
+    y: 64.2,
+    anatomicalNote: 'Mặt ngoài cẳng chân, chỗ lõm trước - dưới chỏm xương mác',
   },
   ST36: {
     viName: 'Túc Tam Lý',
     region: 'lower_limb',
-    regionLabel: 'Giải phẫu Cơ – Xương Cẳng Chân & Bàn Chân',
-    imageCandidates: REAL_ANATOMY_PLATES.lower_limb,
-    x: 45,
-    y: 31,
-    anatomicalNote: 'Cơ chày trước: Dưới Độc Tỵ 3 thốn, cách mào chày 1 khoát ngoài',
-  },
-  BL40: {
-    viName: 'Ủy Trung',
-    region: 'lower_limb',
-    regionLabel: 'Giải phẫu Cơ – Xương Cẳng Chân & Bàn Chân',
-    imageCandidates: REAL_ANATOMY_PLATES.lower_limb,
-    x: 50,
-    y: 16,
-    anatomicalNote: 'Chính giữa nếp gấp trám khoeo chân',
+    regionLabel: 'Cẳng Chân & Bàn Chân',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 43.8,
+    y: 65.8,
+    anatomicalNote: 'Dưới hõm gối ngoài 3 thốn, cách mào chày 1 khoát ngón tay ngoài',
   },
   ST40: {
     viName: 'Phong Long',
     region: 'lower_limb',
-    regionLabel: 'Giải phẫu Cơ – Xương Cẳng Chân & Bàn Chân',
-    imageCandidates: REAL_ANATOMY_PLATES.lower_limb,
-    x: 40,
-    y: 48,
-    anatomicalNote: 'Trung điểm Độc Tỵ – mắt cá ngoài, cách bờ trước xương chày 2 khoát',
+    regionLabel: 'Cẳng Chân & Bàn Chân',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 43.2,
+    y: 71.5,
+    anatomicalNote: 'Trung điểm khớp gối – mắt cá ngoài, cách mào chày 2 khoát',
   },
   SP6: {
     viName: 'Tam Âm Giao',
     region: 'lower_limb',
-    regionLabel: 'Giải phẫu Cơ – Xương Cẳng Chân & Bàn Chân',
-    imageCandidates: REAL_ANATOMY_PLATES.lower_limb,
-    x: 57,
-    y: 68,
-    anatomicalNote: 'Trên đỉnh mắt cá chân trong 3 thốn, ngay sát bờ sau trong xương chày',
+    regionLabel: 'Cẳng Chân & Bàn Chân',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 72.8,
+    y: 71.2,
+    anatomicalNote: 'Mặt trong cẳng chân: Trên đỉnh mắt cá chân trong 3 thốn',
+  },
+  BL40: {
+    viName: 'Ủy Trung',
+    region: 'lower_limb',
+    regionLabel: 'Cẳng Chân & Bàn Chân',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 15.2,
+    y: 78.2,
+    anatomicalNote: 'Chính giữa nếp gấp khoeo chân sau',
   },
   BL60: {
     viName: 'Côn Lôn',
     region: 'lower_limb',
-    regionLabel: 'Giải phẫu Cơ – Xương Cẳng Chân & Bàn Chân',
-    imageCandidates: REAL_ANATOMY_PLATES.lower_limb,
-    x: 39,
-    y: 81,
+    regionLabel: 'Cẳng Chân & Bàn Chân',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 14.5,
+    y: 91.5,
     anatomicalNote: 'Chỗ lõm giữa đỉnh mắt cá chân ngoài và gân gót Achilles',
   },
   KI3: {
     viName: 'Thái Khê',
     region: 'lower_limb',
-    regionLabel: 'Giải phẫu Cơ – Xương Cẳng Chân & Bàn Chân',
-    imageCandidates: REAL_ANATOMY_PLATES.lower_limb,
-    x: 59,
-    y: 81,
+    regionLabel: 'Cẳng Chân & Bàn Chân',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 72.2,
+    y: 76.2,
     anatomicalNote: 'Chỗ lõm giữa đỉnh mắt cá chân trong và gân gót Achilles',
   },
   LR3: {
     viName: 'Thái Xung',
     region: 'lower_limb',
-    regionLabel: 'Giải phẫu Cơ – Xương Cẳng Chân & Bàn Chân',
-    imageCandidates: REAL_ANATOMY_PLATES.lower_limb,
-    x: 53,
-    y: 91,
-    anatomicalNote: 'Mu bàn chân, hõm trước góc hợp bởi xương bàn chân I và II',
+    regionLabel: 'Cẳng Chân & Bàn Chân',
+    imageCandidates: [MASTER_POSTER_SRC],
+    x: 46.2,
+    y: 83.2,
+    anatomicalNote: 'Mu bàn chân, chỗ lõm trước góc hợp bởi xương bàn chân I và II',
   },
 };
 
@@ -422,22 +482,58 @@ function extractDetectedAcupoints(text: string): AcupointVisual[] {
 
 function ImpeccableAnatomyAtlas({ points }: { points: AcupointVisual[] }) {
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
-  const [zoomMode, setZoomMode] = useState(false);
+  const [imgError, setImgError] = useState(false);
+  // 3 chế độ xem: 'spotlight' (Cận cảnh điểm huyệt 4.5x + Làm tối vùng thừa) | 'region' (Cắt riêng bộ phận) | 'full' (Toàn cảnh để căn tọa độ)
+  const [viewFocus, setViewFocus] = useState<'spotlight' | 'region' | 'full'>('spotlight');
+  const [calibrateMode, setCalibrateMode] = useState(false);
+  const [customCoords, setCustomCoords] = useState<Record<string, { x: number; y: number }>>({});
+  const [copiedMsg, setCopiedMsg] = useState('');
 
   useEffect(() => {
     setSelectedIdx(0);
-    setZoomMode(false);
+    setViewFocus('spotlight');
   }, [points]);
 
   if (!points || points.length === 0) return null;
 
   const selectedPoint = points[selectedIdx] || points[0];
   const sameRegionPoints = points.filter((p) => p.region === selectedPoint.region);
-  const validImg = selectedPoint.imageCandidates.find((src) => !failedImages[src]);
+
+  const getXY = (pt: AcupointVisual) => customCoords[pt.code] || { x: pt.x, y: pt.y };
+  const activeXY = getXY(selectedPoint);
+  const regionViewport = REGION_VIEWPORT_CROPS[selectedPoint.region];
+
+  // Tính toán độ phóng đại & dịch chuyển tâm camera để LOẠI BỎ hoàn toàn các bộ phận không liên quan khỏi khung nhìn
+  const cameraScale =
+    viewFocus === 'full' ? 1 : viewFocus === 'spotlight' ? 4.4 : regionViewport.zoom;
+  const focusCenterX =
+    viewFocus === 'full' ? 50 : viewFocus === 'spotlight' ? activeXY.x : regionViewport.cx;
+  const focusCenterY =
+    viewFocus === 'full' ? 50 : viewFocus === 'spotlight' ? activeXY.y : regionViewport.cy;
+
+  // Công thức khóa tâm: Đưa điểm (focusCenterX%, focusCenterY%) về chính giữa khung hình (50%, 50%)
+  const translateX = 50 - focusCenterX * cameraScale;
+  const translateY = 50 - focusCenterY * cameraScale;
+
+  const handleCalibrateClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!calibrateMode) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.round(((e.clientX - rect.left) / rect.width) * 1000) / 10;
+    const y = Math.round(((e.clientY - rect.top) / rect.height) * 1000) / 10;
+
+    setCustomCoords((prev) => ({
+      ...prev,
+      [selectedPoint.code]: { x, y },
+    }));
+
+    const snippet = `x: ${x}, y: ${y}, // ${selectedPoint.viName} (${selectedPoint.code})`;
+    navigator.clipboard?.writeText(snippet).catch(() => {});
+    setCopiedMsg(`Đã ghim ${selectedPoint.code} tại x: ${x}, y: ${y} (Đã copy!)`);
+  };
 
   return (
     <section className="mt-8 overflow-hidden rounded-3xl border border-emerald-900/20 bg-[#FAF9F5] shadow-md">
+      {/* Thanh tiêu đề Atlas */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-900/10 bg-gradient-to-r from-[#064E3B] to-[#065F46] px-6 py-4 text-white">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/15">
@@ -445,22 +541,23 @@ function ImpeccableAnatomyAtlas({ points }: { points: AcupointVisual[] }) {
           </div>
           <div>
             <h4 className="text-[15px] font-bold tracking-wide">
-              ATLAS GIẢI PHẪU CƠ – XƯƠNG – GÂN CHUẨN Y KHOA WHO
+              ĐỊNH VỊ CẬN CẢNH VÙNG HUYỆT ĐIỀU TRỊ (CHUẨN WHO)
             </h4>
             <p className="text-xs text-emerald-100/90">
-              Đối chiếu trực tiếp trên hệ cơ – gân giải phẫu của riêng {points.length} huyệt điều trị
+              Tự động cắt bỏ vùng cơ thể không liên quan — Tập trung rọi sáng đúng huyệt của ca bệnh
             </p>
           </div>
         </div>
         <span className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold text-amber-200">
-          {selectedPoint.regionLabel}
+          {regionViewport.title}
         </span>
       </div>
 
       <div className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-12">
-        <div className="space-y-2.5 lg:col-span-6">
+        {/* Cột trái: Danh sách huyệt của riêng bệnh này */}
+        <div className="space-y-2.5 lg:col-span-5">
           <p className="mb-2 text-xs font-bold uppercase tracking-wider text-stone-500">
-            Bấm chọn từng huyệt để soi mốc giải phẫu cơ – xương:
+            Chạm vào từng huyệt để camera tự động zoom cận cảnh:
           </p>
           {points.map((pt, index) => {
             const isActive = pt.code === selectedPoint.code;
@@ -468,17 +565,20 @@ function ImpeccableAnatomyAtlas({ points }: { points: AcupointVisual[] }) {
               <button
                 key={pt.code}
                 type="button"
-                onClick={() => setSelectedIdx(index)}
+                onClick={() => {
+                  setSelectedIdx(index);
+                  if (!calibrateMode) setViewFocus('spotlight');
+                }}
                 className={`group flex w-full items-start gap-3.5 rounded-2xl border p-4 text-left transition-all ${
                   isActive
-                    ? 'border-emerald-800 bg-white shadow-md ring-1 ring-emerald-800/20'
-                    : 'border-stone-200/80 bg-white/70 hover:border-emerald-600/50 hover:bg-white'
+                    ? 'border-red-700 bg-white shadow-md ring-2 ring-red-600/20'
+                    : 'border-stone-200/80 bg-white/70 hover:border-emerald-700/50 hover:bg-white'
                 }`}
               >
                 <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition ${
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold transition ${
                     isActive
-                      ? 'bg-red-600 text-white shadow-sm'
+                      ? 'bg-red-600 text-white shadow-sm scale-110'
                       : 'bg-emerald-950/10 text-emerald-950 group-hover:bg-emerald-800 group-hover:text-white'
                   }`}
                 >
@@ -486,10 +586,10 @@ function ImpeccableAnatomyAtlas({ points }: { points: AcupointVisual[] }) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[16px] font-bold text-stone-900">{pt.viName}</span>
+                    <span className="text-[16px] font-extrabold text-stone-900">{pt.viName}</span>
                     <span
                       className={`rounded-lg px-2.5 py-0.5 text-xs font-bold ${
-                        isActive ? 'bg-emerald-900 text-white' : 'bg-stone-100 text-stone-700'
+                        isActive ? 'bg-red-600 text-white' : 'bg-stone-100 text-stone-700'
                       }`}
                     >
                       {pt.code}
@@ -502,108 +602,187 @@ function ImpeccableAnatomyAtlas({ points }: { points: AcupointVisual[] }) {
           })}
         </div>
 
-        <div className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 shadow-inner lg:col-span-6">
+        {/* Cột phải: Camera Cắt Khung Bộ Phận & Đèn Mổ Spotlight Rọi Sáng Tâm Huyệt */}
+        <div className="flex flex-col justify-between rounded-2xl border border-stone-200/90 bg-white p-5 shadow-inner lg:col-span-7">
+          {/* Thanh chế độ cắt khung */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-900">
-              {selectedPoint.regionLabel}
-            </span>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => setZoomMode((z) => !z)}
-                className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+                onClick={() => {
+                  setCalibrateMode(false);
+                  setViewFocus('spotlight');
+                }}
+                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                  viewFocus === 'spotlight' && !calibrateMode
+                    ? 'bg-red-600 text-white shadow-sm'
+                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                }`}
               >
-                {zoomMode ? (
-                  <>
-                    <ZoomOut className="h-3.5 w-3.5" />
-                    <span>Thu gọn 1x</span>
-                  </>
-                ) : (
-                  <>
-                    <ZoomIn className="h-3.5 w-3.5" />
-                    <span>Phóng đại 1.5x</span>
-                  </>
-                )}
+                🔍 Soi sát huyệt (4.4x)
               </button>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-bold text-red-700">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-red-600" />
-                {selectedPoint.viName} ({selectedPoint.code})
+              <button
+                type="button"
+                onClick={() => {
+                  setCalibrateMode(false);
+                  setViewFocus('region');
+                }}
+                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                  viewFocus === 'region' && !calibrateMode
+                    ? 'bg-[#064E3B] text-white shadow-sm'
+                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200'
+                }`}
+              >
+                Vùng bộ phận
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const nextCal = !calibrateMode;
+                  setCalibrateMode(nextCal);
+                  setViewFocus(nextCal ? 'region' : 'spotlight');
+                  setCopiedMsg('');
+                }}
+                className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${
+                  calibrateMode
+                    ? 'border-amber-600 bg-amber-400 text-stone-950'
+                    : 'border-stone-200 bg-white text-stone-500 hover:text-stone-800'
+                }`}
+              >
+                {calibrateMode ? '✕ Xong căn tọa độ' : '🎯 Tinh chỉnh vị trí'}
+              </button>
+            </div>
+
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-red-300 bg-red-50 px-3 py-1 text-xs font-extrabold text-red-700">
+              <span className="h-2.5 w-2.5 animate-ping rounded-full bg-red-600" />
+              {selectedPoint.viName} ({selectedPoint.code})
+            </span>
+          </div>
+
+          {calibrateMode && (
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-100/90 px-3.5 py-2 text-xs font-medium text-amber-950">
+              <span>
+                Chạm trực tiếp vào đúng điểm huyệt <strong>{selectedPoint.viName}</strong> trên ảnh để cập nhật vị trí chuẩn.
+                {copiedMsg && <strong className="ml-2 text-emerald-900">{copiedMsg}</strong>}
               </span>
+              <button
+                type="button"
+                onClick={() => setViewFocus((v) => (v === 'full' ? 'region' : 'full'))}
+                className="rounded-md bg-white px-2 py-1 font-bold text-stone-800 shadow-sm"
+              >
+                {viewFocus === 'full' ? 'Phóng vào vùng' : 'Xem toàn tờ Poster'}
+              </button>
             </div>
-          </div>
+          )}
 
-          <div className="relative mx-auto my-4 flex h-[400px] w-full max-w-[320px] items-center justify-center overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-            <div
-              className="relative h-full w-full transition-transform duration-300"
-              style={
-                zoomMode
-                  ? {
-                      transform: 'scale(1.5)',
-                      transformOrigin: `${selectedPoint.x}% ${selectedPoint.y}%`,
-                    }
-                  : undefined
-              }
-            >
-              {validImg ? (
+          {/* KHUNG CẮT CÔ LẬP BỘ PHẬN (OVERFLOW-HIDDEN CẮT SẠCH MỌI BỘ PHẬN THỪA) */}
+          <div className="relative mx-auto my-4 h-[410px] w-full overflow-hidden rounded-2xl border-2 border-stone-200 bg-stone-900 shadow-md flex items-center justify-center">
+            {!imgError ? (
+              <div
+                onClick={handleCalibrateClick}
+                className={`relative inline-block transition-transform duration-500 ease-out ${
+                  calibrateMode ? 'cursor-crosshair' : ''
+                }`}
+                style={{
+                  transformOrigin: '0 0',
+                  transform: `translate(${translateX}%, ${translateY}%) scale(${cameraScale})`,
+                }}
+              >
                 <img
-                  src={validImg}
-                  alt={selectedPoint.regionLabel}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-contain p-2"
-                  onError={() =>
-                    setFailedImages((prev) => ({
-                      ...prev,
-                      [validImg]: true,
-                    }))
-                  }
+                  src={MASTER_POSTER_SRC}
+                  alt="Bản đồ Giải phẫu Huyệt đạo"
+                  onError={() => setImgError(true)}
+                  className="block max-h-[410px] w-auto select-none contrast-110 saturate-110"
                 />
-              ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-sm text-stone-500">
-                  <p className="font-bold text-stone-700">Chưa tìm thấy tệp ảnh giải phẫu cục bộ</p>
-                  <p className="mt-1 text-xs">
-                    Hãy kiểm tra thư mục <code>public/anatomy/*.png</code>
-                  </p>
-                </div>
-              )}
 
-              {sameRegionPoints.map((pt) => {
-                const globalNumber = points.findIndex((item) => item.code === pt.code) + 1;
-                const active = pt.code === selectedPoint.code;
-                return (
-                  <button
-                    key={pt.code}
-                    type="button"
-                    onClick={() => setSelectedIdx(globalNumber - 1)}
-                    style={{ left: `${pt.x}%`, top: `${pt.y}%` }}
-                    title={`${pt.viName} (${pt.code})`}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none"
-                  >
-                    {active && (
-                      <span className="absolute -inset-3 animate-ping rounded-full bg-red-500/60" />
-                    )}
-                    <span
-                      className={`relative flex items-center justify-center rounded-full border-2 border-white font-bold text-white shadow-lg transition-transform ${
-                        active
-                          ? 'z-20 h-7 w-7 scale-110 bg-red-600 text-xs ring-2 ring-red-300'
-                          : 'z-10 h-5 w-5 bg-emerald-800 text-[10px] opacity-90 hover:scale-110'
-                      }`}
+                {/* MÀN CHẮN ĐÈN MỔ PHẪU THUẬT (SURGICAL SPOTLIGHT): LÀM TỐI MỜ CÁC BỘ PHẬN & CHẤM ĐEN XUNG QUANH, CHỈ RỌI SÁNG ĐÚNG HUYỆT ĐANG TRỎ */}
+                {!calibrateMode && viewFocus !== 'full' && (
+                  <div
+                    className="pointer-events-none absolute inset-0 transition-all duration-500"
+                    style={{
+                      background: `radial-gradient(circle at ${activeXY.x}% ${activeXY.y}%, rgba(255,255,255,0) 4.5%, rgba(12,18,15,0.58) 16%, rgba(12,18,15,0.82) 38%)`,
+                    }}
+                  />
+                )}
+
+                {/* CHỈ HIỂN THỊ TÂM NGẮM LASER NỔI BẬT CHO ĐÚNG CÁC HUYỆT TRONG PHÁC ĐỒ */}
+                {sameRegionPoints.map((pt) => {
+                  const globalNum = points.findIndex((item) => item.code === pt.code) + 1;
+                  const active = pt.code === selectedPoint.code;
+                  const coords = getXY(pt);
+
+                  // Bù tỷ lệ ngược (1 / cameraScale) để con trỏ và chữ luôn sắc nét, không bị phóng to thô kệch khi zoom 4.4x
+                  const inverseScale = 1 / cameraScale;
+
+                  return (
+                    <button
+                      key={pt.code}
+                      type="button"
+                      onClick={(ev) => {
+                        if (calibrateMode) return;
+                        ev.stopPropagation();
+                        setSelectedIdx(globalNum - 1);
+                      }}
+                      style={{
+                        left: `${coords.x}%`,
+                        top: `${coords.y}%`,
+                        transform: `translate(-50%, -50%) scale(${inverseScale})`,
+                      }}
+                      className={`absolute focus:outline-none ${active ? 'z-30' : 'z-20'}`}
                     >
-                      {globalNumber}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+                      {active ? (
+                        /* TÂM NGẮM LASER ĐÔI CỰC KỲ NỔI BẬT KHI TRỎ VÀO HUYỆT */
+                        <div className="relative flex items-center justify-center">
+                          {/* Xung nhịp sóng radar đỏ */}
+                          <span className="absolute h-16 w-16 animate-ping rounded-full bg-red-500/45" />
+                          {/* Vòng tròn tâm ngắm ngoài cùng + Vạch chữ thập */}
+                          <span className="absolute h-12 w-12 rounded-full border-2 border-red-500 bg-red-500/10 shadow-[0_0_20px_rgba(239,68,68,0.85)]" />
+                          <span className="absolute h-16 w-[2px] bg-red-500/70" />
+                          <span className="absolute h-[2px] w-16 bg-red-500/70" />
+                          {/* Nhân huyệt đỏ đậm viền trắng sáng rực */}
+                          <span className="relative flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-red-600 text-xs font-extrabold text-white shadow-lg">
+                            {globalNum}
+                          </span>
+                          {/* Bảng tên huyệt nổi bật gắn ngay cạnh tâm ngắm */}
+                          <span className="pointer-events-none absolute left-9 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-xl border border-red-400 bg-red-700 px-3 py-1 text-xs font-extrabold text-white shadow-xl">
+                            {pt.viName} ({pt.code})
+                          </span>
+                        </div>
+                      ) : (
+                        /* Các huyệt phụ cùng vùng hiển thị gọn để không gây nhiễu */
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-emerald-700 text-[11px] font-bold text-white opacity-90 shadow-md hover:scale-110">
+                          {globalNum}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="flex flex-col items-center justify-center p-6 text-center text-white">
+                <p className="text-base font-bold text-amber-300">
+                  Chưa thấy tệp ảnh acupressure-master.jpg
+                </p>
+                <p className="mt-2 max-w-sm text-xs text-stone-300 leading-relaxed">
+                  Bạn hãy lưu tấm ảnh poster vừa gửi vào đúng đường dẫn:{' '}
+                  <code className="rounded bg-white/15 px-1.5 py-0.5 text-amber-200">
+                    D:\MERIDIAN_AI\public\anatomy\acupressure-master.jpg
+                  </code>{' '}
+                  rồi tải lại trang nhé!
+                </p>
+              </div>
+            )}
           </div>
 
-          <div className="rounded-xl border border-amber-200/90 bg-amber-50/70 px-4 py-3 text-sm text-amber-950">
-            <div className="flex items-start gap-2">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-800" />
+          {/* Ghi chú mốc giải phẫu chuẩn WHO bên dưới */}
+          <div className="rounded-xl border border-red-200 bg-red-50/60 px-4 py-3 text-sm text-stone-900">
+            <div className="flex items-start gap-2.5">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
               <div>
-                <strong className="font-bold">
-                  Mốc giải phẫu cơ – xương {selectedPoint.viName} ({selectedPoint.code}):
+                <strong className="font-extrabold text-red-950">
+                  Đang rọi cận cảnh {selectedPoint.viName} ({selectedPoint.code}):
                 </strong>{' '}
-                {selectedPoint.anatomicalNote}.
+                <span>{selectedPoint.anatomicalNote}.</span>
               </div>
             </div>
           </div>
